@@ -1,0 +1,39 @@
+{
+  "key": {
+    "templateId": "AUDIT",
+    "market": "CA",
+    "baseVersionId": "2026.09",
+    "baseContentHash": "sha256:a5cd99b6f630b6b08d2cbf76cfc967734c13899be0e6851e22f467602adb6bf9",
+    "targetVersionId": "2026.12",
+    "targetContentHash": "sha256:ce2af0cf4f0bc62cd7d2d4a73e4f8243881e6b5a0da583e7729d911488ec0e93",
+    "language": "en",
+    "promptVersion": "summary-prompt-v3",
+    "modelId": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+    "policyVersion": "summary-policy-2026.03"
+  },
+  "cacheKey": "b401a9bf9446be9841a6c0d3fb155839bc18b9b07fd8585f48ff83d4ba6b0258",
+  "diffHash": "d9a589a6b5605c29811e7fa373292962aef56f427a0548052afe883359e3d155",
+  "summaryHash": "b31e97790f9f14032dfa6541dc8977ebc598630b1fd2091a165207d473eae428",
+  "diffToolVersion": "template-diff 4.2.0",
+  "validatorVersion": "summary-policy-2026.03",
+  "deterministicChecksPassed": [
+    "DIFF_INTEGRITY",
+    "STABLE_CHANGE_IDS",
+    "CITATIONS_RESOLVE",
+    "COVERAGE_HIGH_AND_MEDIUM",
+    "MATERIALITY_CONSISTENT",
+    "NUMBERS_GROUNDED",
+    "IDENTIFIERS_GROUNDED",
+    "NO_ADVICE_OR_CLIENT_CLAIMS",
+    "LOW_COUNT_MATCHES"
+  ],
+  "semanticVerdicts": {
+    "k1": "ENTAILED (judge anthropic.claude-haiku-4-5, human-approved)",
+    "k2": "ENTAILED (judge anthropic.claude-haiku-4-5, human-approved)",
+    "k3": "ENTAILED (judge anthropic.claude-haiku-4-5)"
+  },
+  "reviewer": "role:CA-methodology-content-reviewer",
+  "rawModelResponseSha256": "4d81ecbb51e4a1ad3907b947df453983d6edc98ca6b7827566b9510cc229bec3",
+  "generatedAt": "2026-03-02T09:14:05Z",
+  "approvedAt": "2026-03-02T11:40:00Z"
+}

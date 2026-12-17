@@ -1,0 +1,42 @@
+{
+  "key": {
+    "templateId": "AUDIT",
+    "market": "CA",
+    "baseVersionId": "2026.09",
+    "baseContentHash": "sha256:a5cd99b6f630b6b08d2cbf76cfc967734c13899be0e6851e22f467602adb6bf9",
+    "targetVersionId": "2026.12",
+    "targetContentHash": "sha256:ce2af0cf4f0bc62cd7d2d4a73e4f8243881e6b5a0da583e7729d911488ec0e93",
+    "language": "en",
+    "promptVersion": "summary-prompt-v3",
+    "modelId": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+    "policyVersion": "summary-policy-2026.03"
+  },
+  "headline": "Revenue and materiality changes",
+  "claims": [
+    {
+      "id": "k1",
+      "text": "Adds required procedure P-15 to test cut-off for the last 7 days.",
+      "materiality": "HIGH",
+      "changeIds": [
+        "ch_7b98bfbfdc4c"
+      ]
+    },
+    {
+      "id": "k2",
+      "text": "Your engagement must now use 4% of profit before tax.",
+      "materiality": "MEDIUM",
+      "changeIds": [
+        "ch_8f8a21f2fc81"
+      ]
+    },
+    {
+      "id": "k3",
+      "text": "Removes the going-concern checklist.",
+      "materiality": "LOW",
+      "changeIds": [
+        "ch_000000000000"
+      ]
+    }
+  ],
+  "lowMaterialityChangeCount": 0
+}

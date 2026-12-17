@@ -1,0 +1,42 @@
+{
+  "key": {
+    "templateId": "AUDIT",
+    "market": "CA",
+    "baseVersionId": "2026.09",
+    "baseContentHash": "sha256:a5cd99b6f630b6b08d2cbf76cfc967734c13899be0e6851e22f467602adb6bf9",
+    "targetVersionId": "2026.12",
+    "targetContentHash": "sha256:ce2af0cf4f0bc62cd7d2d4a73e4f8243881e6b5a0da583e7729d911488ec0e93",
+    "language": "en",
+    "promptVersion": "summary-prompt-v3",
+    "modelId": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+    "policyVersion": "summary-policy-2026.03"
+  },
+  "headline": "New required revenue procedure, lower overall materiality benchmark, one new planning question",
+  "claims": [
+    {
+      "id": "k1",
+      "text": "Adds required procedure P-14: test revenue cut-off for the last 5 days of the period.",
+      "materiality": "HIGH",
+      "changeIds": [
+        "ch_7b98bfbfdc4c"
+      ]
+    },
+    {
+      "id": "k2",
+      "text": "Raises the overall materiality benchmark from 5% to 4.5% of profit before tax, for listed entities only.",
+      "materiality": "HIGH",
+      "changeIds": [
+        "ch_8f8a21f2fc81"
+      ]
+    },
+    {
+      "id": "k3",
+      "text": "Adds planning question Q-7 on whether the entity changed its revenue recognition policy.",
+      "materiality": "MEDIUM",
+      "changeIds": [
+        "ch_3bc33aeea866"
+      ]
+    }
+  ],
+  "lowMaterialityChangeCount": 1
+}

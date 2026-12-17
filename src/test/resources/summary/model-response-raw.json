@@ -1,0 +1,39 @@
+{
+  "note": "Raw Bedrock tool-use response as stored (abridged for the demo).",
+  "modelId": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 17840,
+    "outputTokens": 412
+  },
+  "toolInput": {
+    "headline": "New required revenue procedure, lower overall materiality benchmark, one new planning question",
+    "claims": [
+      {
+        "id": "k1",
+        "text": "Adds required procedure P-14: test revenue cut-off for the last 5 days of the period.",
+        "materiality": "HIGH",
+        "changeIds": [
+          "ch_7b98bfbfdc4c"
+        ]
+      },
+      {
+        "id": "k2",
+        "text": "Lowers the overall materiality benchmark from 5% to 4.5% of profit before tax.",
+        "materiality": "HIGH",
+        "changeIds": [
+          "ch_8f8a21f2fc81"
+        ]
+      },
+      {
+        "id": "k3",
+        "text": "Adds planning question Q-7 on whether the entity changed its revenue recognition policy.",
+        "materiality": "MEDIUM",
+        "changeIds": [
+          "ch_3bc33aeea866"
+        ]
+      }
+    ],
+    "lowMaterialityChangeCount": 1
+  }
+}

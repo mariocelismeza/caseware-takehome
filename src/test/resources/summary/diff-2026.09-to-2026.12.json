@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ch_7b98bfbfdc4c",
+    "op": "add",
+    "path": "/sections/revenue/procedures/P-14",
+    "category": "procedure",
+    "materiality": "HIGH",
+    "label": "Required procedure P-14: test revenue cut-off, last 5 days",
+    "before": null,
+    "after": "{\"required\":true,\"title\":\"Test revenue cut-off, last 5 days\"}"
+  },
+  {
+    "id": "ch_8f8a21f2fc81",
+    "op": "replace",
+    "path": "/sections/materiality/formulas/overall",
+    "category": "formula",
+    "materiality": "HIGH",
+    "label": "overall materiality formula",
+    "before": "0.05*PBT",
+    "after": "0.045*PBT"
+  },
+  {
+    "id": "ch_3bc33aeea866",
+    "op": "add",
+    "path": "/sections/planning/questions/Q-7",
+    "category": "question",
+    "materiality": "MEDIUM",
+    "label": "Planning question Q-7: has the entity changed its revenue recognition policy?",
+    "before": null,
+    "after": "{\"text\":\"Has the entity changed its revenue recognition policy?\"}"
+  },
+  {
+    "id": "ch_590863b99a74",
+    "op": "replace",
+    "path": "/sections/revenue/guidance/G-3/text",
+    "category": "guidance",
+    "materiality": "LOW",
+    "label": "guidance G-3 wording",
+    "before": "recieve",
+    "after": "receive"
+  }
+]

@@ -1,0 +1,79 @@
+%% Text source of docs/architecture-diagram.svg (same nodes, edges and labels).
+%% The SVG and docs/architecture-diagram.drawio use a hand-placed layout; this file is for review and diffing.
+flowchart TB
+  subgraph HOME["HOME REGION · shared template services · template data only, no firm-specific data"]
+    SEV[("Summary evidence<br/>S3 Object Lock · evidence bundles")]
+    REG[("Version registry<br/>DynamoDB global table")]
+    TBUS{{"Template event bus<br/>EventBridge"}}
+    TS[("Template store<br/>existing · immutable versions + outbox")]
+    BR["Amazon Bedrock<br/>Sonnet: generate · Haiku: entailment checks"]
+    SUMQ["Summary pipeline<br/>SQS → Lambda · generation + validators"]
+  end
+
+  subgraph RGN["RESIDENCY REGION × 3 · US, CA, EU deployed identically · firm IDs, decisions, logs, queues and backups stay in-region"]
+    subgraph READ["Read & decision path"]
+      UI["Engagement UI"]
+      API["Update Status API<br/>Lambda · read-time eligibility<br/>decision intake (pending intent)"]
+      REGR[("Registry replica<br/>cached in API · refresh by registryRevision")]
+      DEV[("Decision records<br/>S3 Object Lock")]
+    end
+    subgraph EVT["Events & projection"]
+      EBUS{{"Regional event bus<br/>EventBridge"}}
+      PROJ["Projector<br/>SQS → Lambda · apply if revision newer"]
+      PDB[("Engagement projection<br/>rows · trust + epoch · counters<br/>sparse untrusted index")]
+    end
+    subgraph FAN["Publish fan-out · bounded"]
+      PLAN["Publish fan-out planner<br/>Lambda · paged, checkpointed"]
+      WL[("Work ledger<br/>DynamoDB · items, leases,<br/>C permit slots, checkpoints")]
+      WK["Fan-out worker<br/>ECS Fargate"]
+    end
+    subgraph EXIST["Existing engagement system"]
+      EM["Engagement management (existing)<br/>create · load ~60 s · apply decision (CAS)<br/>outbox + templateStateRevision"]
+    end
+  end
+
+  %% home region
+  TS -- "TemplatePublished / Withdrawn" --> TBUS
+  TBUS --> REG
+  TBUS --> SUMQ
+  SUMQ -- "summary pointer" --> REG
+  SUMQ --> BR
+  SUMQ --> SEV
+
+  %% read & decision path
+  UI -- "status, summary" --> API
+  UI -- "accept / decline (offer key)" --> API
+  API --> REGR
+  API -- "decision record" --> DEV
+  API -- "validated request" --> EM
+  API --> PDB
+
+  %% events & projection (① every engagement event carries the full template state + templateStateRevision)
+  EM -- "Created / DecisionApplied / DecisionFailed / Loaded ①" --> EBUS
+  EBUS --> PROJ --> PDB
+
+  %% publish fan-out
+  EBUS -- "TemplatePublished (forwarded)" --> PLAN
+  PLAN -- "untrusted rows of this template" --> PDB
+  PLAN -- "enqueue (engagement, epoch), checkpoint" --> WL
+  WK -- "claim + permit, complete (fenced)" --> WL
+  WK -- "monotonic merge" --> PDB
+  WK -- "readTemplateState(key, deadline) ~60 s" --> EM
+
+  %% crossing a residency boundary: template data or aggregates only
+  TBUS -. "template events only" .-> EBUS
+  REG -. "replication (template metadata only)" .-> REGR
+  PDB -. "aggregate baseline counts, no firm IDs" .-> SUMQ
+
+  classDef read fill:#EAF2FD,stroke:#2F6FC9,color:#1F2933
+  classDef evt fill:#E8F5EC,stroke:#2E8B57,color:#1F2933
+  classDef fan fill:#FDF3E1,stroke:#C98A12,color:#1F2933
+  classDef ai fill:#F2ECFB,stroke:#7B52C7,color:#1F2933
+  classDef evidence fill:#EEF1F4,stroke:#4E5D6C,color:#1F2933
+  classDef existing fill:#F1F3F5,stroke:#6B7785,color:#1F2933
+  class UI,API,REGR,REG read
+  class EBUS,PROJ,PDB,TBUS evt
+  class PLAN,WL,WK fan
+  class BR,SUMQ ai
+  class SEV,DEV evidence
+  class TS,EM existing

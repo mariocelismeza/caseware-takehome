@@ -1,0 +1,31 @@
+%% Text source of docs/worker-lifecycle.svg (same states and transitions T1–T13).
+%% Full transition conditions: docs/diagrams.md, "Transition table".
+stateDiagram-v2
+  direction LR
+  [*] --> PENDING: T1 enqueue
+  PENDING --> LEASED: T2 claim
+  LEASED --> COMPLETED: T5 success
+  LEASED --> COMPLETED: T3 already verified
+  COMPLETED --> [*]: T13 done
+
+  LEASED --> PENDING: T4 not started, lease budget too short
+  LEASED --> PENDING: T6 newer epoch requested meanwhile
+  LEASED --> PENDING: T7 transient failure, backoff + retry
+  LEASED --> LEASED: T9 lease expired, re-claimed, fencingToken++
+
+  LEASED --> DEAD: T8 permanent · retries exhausted · regression · same-revision conflict
+  LEASED --> DEAD: T10 lease expired on final attempt
+
+  COMPLETED --> PENDING: T11 newer epoch, row became SUSPECT
+  DEAD --> PENDING: T12 operator replay (attempts reset)
+
+  note right of LEASED
+    Start deadline: call only if now + 90 s timeout <= lease end - 30 s margin.
+    Permits bound durable claims, not server-side work: actual operations <= C per region
+    only if the downstream honours the absolute deadline (or T_max <= permit quarantine).
+    Unknown outcome (timeout, lost connection, crash, final-attempt expiry): permit held to
+    deadline + quarantine, never freed early. A downstream that answered (5xx / 429) frees it at once.
+    Crash after downstream success, before complete(): same idempotency key, cached result,
+    monotonic merge, no duplicate effect.
+    Stale worker complete / retry / deadLetter: LEASE_LOST, permit untouched.
+  end note

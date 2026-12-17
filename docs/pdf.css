@@ -1,0 +1,13 @@
+@page { size: Letter; }
+body{font-family:"DejaVu Sans",Arial,sans-serif;font-size:10pt;line-height:1.28;margin:0;color:#1a1a1a}
+.eyebrow{font-size:8pt;letter-spacing:1.5px;color:#555;margin:0 0 2px 0;font-weight:bold}
+h1{font-size:17pt;margin:0 0 2px;color:#0b2545}
+.subtitle{font-size:9.5pt;color:#444;margin:0 0 8px 0;padding-bottom:6px;border-bottom:1.5px solid #0b2545}
+h2{font-size:12pt;margin:10px 0 3px;color:#0b2545;page-break-after:avoid}
+table{border-collapse:collapse;font-size:8.6pt;margin:3px 0 5px;width:100%;page-break-inside:auto}
+tr{page-break-inside:avoid}
+th{background:#e9eef5;text-align:left}
+td,th{border:1px solid #b8c2cc;padding:2px 4px;vertical-align:top}
+pre,code{font-size:8pt;font-family:"DejaVu Sans Mono",monospace} pre{white-space:pre-wrap;background:#f4f4f4;padding:4px}
+p{margin:3px 0}
+ul,ol{margin:2px 0 3px 0;padding-left:18px} li{margin:0} li p{margin:0}
